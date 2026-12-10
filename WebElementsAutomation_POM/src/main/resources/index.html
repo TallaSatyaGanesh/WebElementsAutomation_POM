@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Automation Practice Lab - All Web Elements</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f9; margin: 0; padding: 20px; color: #333; }
+        h1 { text-align: center; color: #1e3a8a; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; max-width: 1200px; margin: auto; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card h3 { margin-top: 0; color: #2563eb; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+        label { display: block; margin-top: 10px; font-weight: 600; font-size: 0.9rem; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="date"], select, textarea {
+            width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;
+        }
+        input:disabled { background: #e2e8f0; color: #64748b; }
+        button { margin-top: 12px; padding: 8px 14px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #1d4ed8; }
+        .output { margin-top: 10px; padding: 8px; background: #eff6ff; border-left: 4px solid #2563eb; font-size: 0.9rem; min-height: 20px; }
+        .inline-group label { display: inline-block; margin-right: 12px; font-weight: normal; }
+        #hover-trigger { background: #dbeafe; padding: 12px; border-radius: 6px; text-align: center; cursor: pointer; position: relative; }
+        #hover-sub-link { display: none; margin-top: 8px; color: #1d4ed8; font-weight: bold; text-decoration: underline; }
+        #hover-trigger:hover #hover-sub-link { display: block; }
+        .drag-area { display: flex; justify-content: space-between; margin-top: 12px; gap: 10px; }
+        #drag-source { width: 45%; padding: 16px; background: #fef08a; border: 2px dashed #ca8a04; text-align: center; border-radius: 6px; cursor: grab; }
+        #drop-target { width: 45%; padding: 16px; background: #dcfce7; border: 2px dashed #16a34a; text-align: center; border-radius: 6px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+        th { background: #f1f5f9; }
+        iframe { width: 100%; height: 130px; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <h1>QA Automation Practice Lab - All Web Elements</h1>
+    <div class="grid">
+        <div class="card">
+            <h3>1. Text Inputs &amp; Element States</h3>
+            <label>Full Name:</label>
+            <input type="text" id="full-name" placeholder="Enter full name">
+            <label>Email:</label>
+            <input type="email" name="userEmail" placeholder="Enter email">
+            <label>Password:</label>
+            <input type="password" class="pwd-field" placeholder="Enter password">
+            <label>Disabled Field:</label>
+            <input type="text" id="disabled-input" value="Cannot edit this field" disabled>
+            <label>Read-Only Field:</label>
+            <input type="text" id="readonly-input" value="EMP-90421" readonly>
+            <label>Comments:</label>
+            <textarea id="comments-box" rows="2" placeholder="Enter notes..."></textarea>
+            <label>Upload File:</label>
+            <input type="file" id="file-upload">
+            <button id="submit-inputs-btn" onclick="document.getElementById('form-output').innerText='Form submitted successfully!'">Submit Form</button>
+            <div class="output" id="form-output">Form output will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>2. Selections, Pickers &amp; Slider</h3>
+            <label>Gender:</label>
+            <div class="inline-group">
+                <label><input type="radio" name="gender" id="radio-male" value="Male"> Male</label>
+                <label><input type="radio" name="gender" id="radio-female" value="Female"> Female</label>
+            </div>
+            <label>Automation Tools:</label>
+            <div class="inline-group">
+                <label><input type="checkbox" id="chk-selenium" value="Selenium"> Selenium</label>
+                <label><input type="checkbox" id="chk-playwright" value="Playwright"> Playwright</label>
+                <label><input type="checkbox" id="chk-cypress" value="Cypress"> Cypress</label>
+            </div>
+            <label>Country (Single Select):</label>
+            <select id="country-select">
+                <option value="">-- Choose Country --</option>
+                <option value="IN">India</option>
+                <option value="US">United States</option>
+                <option value="UK">United Kingdom</option>
+            </select>
+            <label>Skills (Multi-Select):</label>
+            <select id="skills-multi" multiple size="3">
+                <option value="Java">Java</option>
+                <option value="Python">Python</option>
+                <option value="SQL">SQL</option>
+            </select>
+            <label>Date of Birth &amp; Experience Slider:</label>
+            <input type="date" id="dob-picker">
+            <input type="range" id="exp-slider" min="0" max="10" value="2" style="width:100%; margin-top:8px;">
+            <button id="verify-selection-btn" onclick="document.getElementById('selection-output').innerText='Selections verified!'">Verify Selections</button>
+            <div class="output" id="selection-output">Selection status will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>3. JavaScript Alerts &amp; Child Windows</h3>
+            <button id="alert-btn" onclick="alert('Simple JS Alert!'); document.getElementById('alert-output').innerText='Simple alert accepted';">Simple Alert</button>
+            <button id="confirm-btn" onclick="confirm('Confirm action?'); document.getElementById('alert-output').innerText='Confirm handled';">Confirm Alert</button>
+            <button id="prompt-btn" onclick="let val = prompt('Enter role:'); document.getElementById('alert-output').innerText='Prompt: ' + val;">Prompt Alert</button>
+            <br>
+            <button id="open-window-btn" onclick="openPopup()">Open Popup Window</button>
+            <div class="output" id="alert-output">Alert / Window action log...</div>
+        </div>
+
+        <div class="card">
+            <h3>4. Mouse Actions (Actions Class)</h3>
+            <div id="hover-trigger">
+                Hover Over Me (MouseOver)
+                <a href="javascript:void(0)" id="hover-sub-link" onclick="document.getElementById('mouse-output').innerText='Hover link clicked!'">Click Hidden Sub-Link</a>
+            </div>
+            <button id="dbl-click-btn" ondblclick="document.getElementById('mouse-output').innerText='Double-clicked!'">Double Click Me</button>
+            <button id="right-click-btn" oncontextmenu="event.preventDefault(); document.getElementById('mouse-output').innerText='Right-clicked!';">Right Click Me</button>
+            <div class="drag-area">
+                <div id="drag-source" draggable="true" ondragstart="event.dataTransfer.setData('text', 'dragged')">Drag Me</div>
+                <div id="drop-target" ondragover="event.preventDefault()" ondrop="event.preventDefault(); this.innerText='Dropped!'; document.getElementById('mouse-output').innerText='Drag and Drop completed!';">Drop Here</div>
+            </div>
+            <div class="output" id="mouse-output">Mouse action log...</div>
+        </div>
+
+        <div class="card">
+            <h3>5. Dynamic Web Table</h3>
+            <table id="employee-table">
+                <thead>
+                    <tr><th>ID</th><th>Employee</th><th>Role</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>101</td><td>Arjun Verma</td><td>SDET</td><td><button onclick="selectRow('Arjun Verma')">Select</button></td></tr>
+                    <tr><td>102</td><td>Sneha Reddy</td><td>QA Lead</td><td><button onclick="selectRow('Sneha Reddy')">Select</button></td></tr>
+                    <tr><td>103</td><td>Kiran Kumar</td><td>Automation Engineer</td><td><button onclick="selectRow('Kiran Kumar')">Select</button></td></tr>
+                </tbody>
+            </table>
+            <div class="output" id="table-result">Selected row will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>6. IFrame &amp; Explicit Wait Practice</h3>
+            <iframe id="practice-iframe" srcdoc="
+                <body style='font-family:sans-serif;padding:8px;background:#fefce8;'>
+                    <input type='text' id='iframe-input' placeholder='Type inside iframe...'>
+                    <button id='iframe-btn' onclick=&quot;document.getElementById('if-msg').innerText='Submitted inside IFrame'&quot;>Submit IFrame</button>
+                    <div id='if-msg' style='margin-top:6px;font-size:12px;color:#15803d;'></div>
+                </body>
+            "></iframe>
+            <button id="delayed-btn" onclick="triggerDelay()">Load Delayed Element</button>
+            <div id="delayed-element" style="display:none; margin-top:10px; color:#15803d; font-weight:bold;">Delayed Element Loaded Successfully!</div>
+        </div>
+    </div>
+
+    <script>
+        function selectRow(name) {
+            document.getElementById('table-result').innerText = 'Selected Employee: ' + name;
+        }
+        function triggerDelay() {
+            setTimeout(() => {
+                document.getElementById('delayed-element').style.display = 'block';
+            }, 1500);
+        }
+        function openPopup() {
+            const win = window.open('', 'PopupWindow', 'width=400,height=300');
+            win.document.write('<html><body><h2 id="popup-heading">Child Practice Window</h2><p>Popup window loaded.</p></body></html>');
+            win.document.close();
+        }
+    </script>
+</body>
+</html>
